@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -490,354 +490,280 @@
     <div class="blob blob-green" style="width:350px; height:350px; bottom:-150px; left:-120px; animation-delay:1.5s;"></div>
   </div>
   <div class="floaties" aria-hidden="true">
-    <span class="floaty circle-shape" style="top:6%; left:2%; animation-duration:7.5s;"></span>
     <span class="floaty ring-shape" style="top:40%; left:1%; animation-duration:10s; animation-delay:.8s;"></span>
-    <span class="floaty emoji-shape" style="top:4%; right:4%; animation-duration:8s; animation-delay:.4s;">🚀</span>
     <span class="floaty plus-shape" style="bottom:20%; left:4%; animation-duration:6.5s; animation-delay:1s;">+</span>
-    <span class="floaty plus-shape green" style="top:16%; right:16%; animation-duration:7.1s; animation-delay:.2s;">+</span>
     <span class="floaty square-shape" style="bottom:6%; right:3%; animation-duration:9s; animation-delay:.7s;"></span>
     <span class="floaty dot-shape tan" style="bottom:38%; right:8%; animation-duration:6.2s; animation-delay:1.2s;"></span>
   </div>
-  <svg class="squiggle squiggle-3" width="200" height="220" viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M15 12C55 12 25 55 60 68C95 82 75 118 112 132C140 143 132 158 150 170" stroke="var(--tan-dark, var(--tan))" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
-    <circle cx="15" cy="12" r="4" fill="var(--tan-dark, var(--tan))"/>
-    <circle cx="150" cy="170" r="4" fill="var(--tan-dark, var(--tan))"/>
-  </svg>
   <div class="container">
-    <p class="eyebrow" data-animate>Selected Work</p>
-    <h2 data-animate>Portfolio</h2>
-    <p class="section-lede" data-animate>A sample of live client sites and design work across every platform I build on. Click through to view any project.</p>
-
-    <div class="filter-bar" data-animate role="tablist" aria-label="Filter portfolio by platform">
-      <button class="filter-btn active" data-filter="all"><span class="pill"><span class="filter-icon">✨</span>All<span class="filter-count"></span></span></button>
-      <button class="filter-btn" data-filter="wordpress" style="--cat-color: var(--c-wordpress);"><span class="pill"><span class="filter-icon">🌐</span>WordPress<span class="filter-count"></span></span></button>
-      <button class="filter-btn" data-filter="shopify" style="--cat-color: var(--c-shopify);"><span class="pill"><span class="filter-icon">🛍️</span>Shopify<span class="filter-count"></span></span></button>
-      <button class="filter-btn" data-filter="webflow" style="--cat-color: var(--c-webflow);"><span class="pill"><span class="filter-icon">🔷</span>Webflow<span class="filter-count"></span></span></button>
-      <button class="filter-btn" data-filter="ghl" style="--cat-color: var(--c-ghl);"><span class="pill"><span class="filter-icon">🚀</span>Go High Level<span class="filter-count"></span></span></button>
-      <button class="filter-btn" data-filter="custom" style="--cat-color: var(--c-custom);"><span class="pill"><span class="filter-icon">⚙️</span>Custom<span class="filter-count"></span></span></button>
-      <button class="filter-btn" data-filter="figma" style="--cat-color: var(--c-figma);"><span class="pill"><span class="filter-icon">🎨</span>Figma Design<span class="filter-count"></span></span></button>
+    <div class="board-head">
+      <div>
+        <p class="eyebrow" data-animate>Selected Work</p>
+        <h2 data-animate>Portfolio</h2>
+        <p class="section-lede" data-animate>Live client sites and design work, pinned up on my board. Pick a tab to sort, then click any photo to visit the live site.</p>
+      </div>
+      <p class="board-note" data-animate aria-hidden="true">Hover a photo to pick it up ✋<br>Click to visit the live site ↗</p>
     </div>
 
-    <p class="results-count" id="results-count"></p>
+    <div class="filter-bar" data-animate role="tablist" aria-label="Filter portfolio by platform">
+      <button class="filter-btn active" data-filter="all">✨ All work<span class="filter-count"></span></button>
+      <button class="filter-btn" data-filter="wordpress" style="--cat-color: var(--c-wordpress);">🌐 WordPress<span class="filter-count"></span></button>
+      <button class="filter-btn" data-filter="shopify" style="--cat-color: var(--c-shopify);">🛍️ Shopify<span class="filter-count"></span></button>
+      <button class="filter-btn" data-filter="webflow" style="--cat-color: var(--c-webflow);">🔷 Webflow<span class="filter-count"></span></button>
+      <button class="filter-btn" data-filter="ghl" style="--cat-color: var(--c-ghl);">🚀 Go High Level<span class="filter-count"></span></button>
+      <button class="filter-btn" data-filter="custom" style="--cat-color: var(--c-custom);">⚙️ Custom<span class="filter-count"></span></button>
+      <button class="filter-btn" data-filter="figma" style="--cat-color: var(--c-figma);">🎨 Figma Design<span class="filter-count"></span></button>
+    </div>
 
-    <div class="portfolio-grid" id="portfolio-grid">
-      <!-- WordPress -->
-      <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress);" href="https://www.yourceramica.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🌐</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">yourceramica.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">WordPress</span>
-          <h3>Your Ceramica</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress);" href="https://webuyanydebts.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🌐</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">webuyanydebts.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">WordPress</span>
-          <h3>We Buy Any Debts</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress);" href="https://seascend.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🌐</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">seascend.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">WordPress</span>
-          <h3>Seascend</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress);" href="https://thinkfish.co/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🌐</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">thinkfish.co</span></div>
-        <div class="port-body">
-          <span class="port-tag">WordPress</span>
-          <h3>Think Fish</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress);" href="https://lingawa.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🌐</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">lingawa.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">WordPress</span>
-          <h3>Lingawa</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card port-card--wide" data-cat="wordpress" style="--cat-color: var(--c-wordpress);" href="https://www.hallmarkcarehomes.co.uk/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🌐</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">hallmarkcarehomes.co.uk</span></div>
-        <div class="port-body">
-          <span class="port-tag">WordPress</span>
-          <h3>Hallmark Care Homes</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress);" href="https://learn.luxenbeautypa.com/luxe-n-beauty-training-program-landing-page-v4/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🌐</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">learn.luxenbeautypa.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">WordPress</span>
-          <h3>Luxe N Beauty — Training Program Landing Page</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
+    <div class="board" data-animate>
+      <span class="board-label" aria-hidden="true">Leizel's board ✎</span>
+      <svg class="board-coffee" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#7a4b22" stroke-width="5" stroke-dasharray="180 12 40 8" opacity=".45"/><circle cx="50" cy="50" r="36" fill="none" stroke="#7a4b22" stroke-width="1.5" opacity=".3"/></svg>
 
-      <!-- Shopify -->
-      <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify);" href="https://www.louisemshoes.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🛍️</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">louisemshoes.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Shopify</span>
-          <h3>Louise M Shoes</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify);" href="https://www.mysexystyles.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🛍️</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">mysexystyles.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Shopify</span>
-          <h3>My Sexy Styles</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify);" href="https://averraglow.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🛍️</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">averraglow.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Shopify</span>
-          <h3>Averra Glow</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify);" href="https://ngayawellness.com.au/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🛍️</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">ngayawellness.com.au</span></div>
-        <div class="port-body">
-          <span class="port-tag">Shopify</span>
-          <h3>Ngaya Wellness</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card port-card--wide" data-cat="shopify" style="--cat-color: var(--c-shopify);" href="https://kumikookoon.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🛍️</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">kumikookoon.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Shopify</span>
-          <h3>Kumi Kookoon</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify);" href="https://reneeblake.com.au/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🛍️</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">reneeblake.com.au</span></div>
-        <div class="port-body">
-          <span class="port-tag">Shopify</span>
-          <h3>Renee Blake</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify);" href="https://chasehallstudio.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🛍️</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">chasehallstudio.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Shopify</span>
-          <h3>Chase Hall Studio</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify);" href="https://normanandblake.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🛍️</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">normanandblake.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Shopify</span>
-          <h3>Norman and Blake</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-
-      <!-- Webflow -->
-      <a class="port-card" data-cat="webflow" style="--cat-color: var(--c-webflow);" href="https://www.shepelshowroom.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🔷</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">shepelshowroom.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Webflow</span>
-          <h3>Shepel Showroom</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="webflow" style="--cat-color: var(--c-webflow);" href="https://www.greaterseattlegutters.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🔷</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">greaterseattlegutters.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Webflow</span>
-          <h3>Greater Seattle Gutters</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="webflow" style="--cat-color: var(--c-webflow);" href="https://www.acesfour.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🔷</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">acesfour.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Webflow</span>
-          <h3>Aces Four</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-
-      <!-- Custom -->
-      <a class="port-card port-card--wide" data-cat="custom" style="--cat-color: var(--c-custom);" href="https://www.communedesign.com/" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">⚙️</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">communedesign.com</span></div>
-        <div class="port-body">
-          <span class="port-tag">Custom · PHP/HTML/CSS/JS</span>
-          <h3>Commune Design</h3>
-          <span class="port-link">Visit site ↗</span>
-        </div>
-      </a>
-
-      <!-- Go High Level -->
-      <a class="port-card" data-cat="ghl" style="--cat-color: var(--c-ghl);" href="https://app.gohighlevel.com/v2/preview/xiHORVOnSbKNpMUbK1qN?notrack=true" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🚀</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">gohighlevel.com/preview</span></div>
-        <div class="port-body">
-          <span class="port-tag">Go High Level</span>
-          <h3>Landing Page Funnel — Preview 1</h3>
-          <span class="port-link">View funnel ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="ghl" style="--cat-color: var(--c-ghl);" href="https://app.gohighlevel.com/v2/preview/kLYFVwcLucwLsZ6giOWi" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🚀</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">gohighlevel.com/preview</span></div>
-        <div class="port-body">
-          <span class="port-tag">Go High Level</span>
-          <h3>Landing Page Funnel — Preview 2</h3>
-          <span class="port-link">View funnel ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="ghl" style="--cat-color: var(--c-ghl);" href="https://app.funnelstreams.com/v2/preview/EOUZ71hmdFGDI7eqh6VS" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🚀</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">funnelstreams.com/preview</span></div>
-        <div class="port-body">
-          <span class="port-tag">Go High Level</span>
-          <h3>Sales Funnel — FunnelStreams</h3>
-          <span class="port-link">View funnel ↗</span>
-        </div>
-      </a>
-
-      <!-- Figma -->
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/YSeVtXMGGciLR0lOPU2AP7/Sales-Page-1?node-id=0-1&t=t1hqAZ0Gep3ymrUR-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Sales Page</span>
-          <h3>Sales Page Design 1</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/pfPm64LiGXBlnHUk6tKGMN/Lead-Page?node-id=0-1&t=6szJF0faspi8WjDX-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Lead Page</span>
-          <h3>Lead Page Design</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/lQtYwYsYWJ68P1DbIjWL2W/Landing-Page?node-id=0-1&t=wbimPfppjpVCgVS8-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Landing Page</span>
-          <h3>Landing Page Design</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/2BBUHxkRb33QeBYcF3keea/Untitled?node-id=1-7&t=SwtAyFMf7Hhw0QxQ-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Home Page</span>
-          <h3>Home Page Design 1</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/rm8frSbwAPyoT4Qk298bRP/Landing-page?node-id=0-1&t=PniQJ4YNsVRnnIQn-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Home Page</span>
-          <h3>Home Page Design 2</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/vkuUPa0u9i4PfDLjRteG7d/Home-Page-1?node-id=0-1&t=n7ECsYWBPj1di5V5-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Home Page</span>
-          <h3>Home Page Design 3</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/6bkoBB1y6DsXF8hVBwvhUx/We-Buy-Any-Doubts?node-id=0-1&t=0gwRIIvoiEODaaB7-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Home Page</span>
-          <h3>We Buy Any Debts — Home Design</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/8k7kZy1msTA9nvjqbRKxZr/Home-Page-3?node-id=0-1&t=3pDsdaeDQaQt4PZs-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Home Page</span>
-          <h3>Home Page Design 4</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/O1WSC67ebmrB275J7LSNgb/VA?node-id=0-1&t=UR0RhBtAMlcmH0pf-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Home Page</span>
-          <h3>Virtual Assistant — Home Design</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/ubHh5eSfOuIct1o1zjUMpB/Untitled?node-id=0-1&t=lCxMEXeOzoZVPzu4-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Whole Website</span>
-          <h3>Full Website Design 1</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card port-card--wide" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/design/cqKxuYfKSNwRBHBsAsiDe5/Pedestal?node-id=0-1&m=dev&t=ZbsZKA6TM1kvfPjR-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/design</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Whole Website</span>
-          <h3>Pedestal — Full Website Design</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
-      <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma);" href="https://www.figma.com/proto/guMyLWSNMdQZvU3G1s21O1/Website?node-id=0-1&t=Qmemkg6IWmQ35dDe-1" target="_blank" rel="noopener">
-        <span class="port-bg-icon" aria-hidden="true">🎨</span>
-        <div class="port-chrome"><span class="chrome-dot dot-r"></span><span class="chrome-dot dot-y"></span><span class="chrome-dot dot-g"></span><span class="chrome-url">figma.com/proto</span></div>
-        <div class="port-body">
-          <span class="port-tag">Figma · Whole Website</span>
-          <h3>Full Website Design 2</h3>
-          <span class="port-link">View prototype ↗</span>
-        </div>
-      </a>
+      <div class="portfolio-grid" id="portfolio-grid">
+        <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress); --rot: -2.8deg; --dx: -7px; --dy: 3px;" href="https://www.yourceramica.com/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #2e9c77;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/your-ceramica.jpg" alt="Screenshot of the Your Ceramica website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Your Ceramica</h3><span class="pin-meta"><span><i class="pin-dot"></i>WordPress</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress); --rot: -1.1deg; --dx: -7px; --dy: 3px;" href="https://webuyanydebts.com/" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(240, 160, 190, 0.75); --tape-rot: -0deg;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/we-buy-any-debts.jpg" alt="Screenshot of the We Buy Any Debts website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>We Buy Any Debts</h3><span class="pin-meta"><span><i class="pin-dot"></i>WordPress</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress); --rot: -3.1deg; --dx: 3px; --dy: 8px;" href="https://seascend.com/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #f2b33d;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/seascend.jpg" alt="Screenshot of the Seascend website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Seascend</h3><span class="pin-meta"><span><i class="pin-dot"></i>WordPress</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress); --rot: 2.7deg; --dx: 5px; --dy: 2px;" href="https://thinkfish.co/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #8a6fe0;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/think-fish.jpg" alt="Screenshot of the Think Fish website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Think Fish</h3><span class="pin-meta"><span><i class="pin-dot"></i>WordPress</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress); --rot: -2.7deg; --dx: 6px; --dy: -4px;" href="https://lingawa.com/" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(141, 206, 178, 0.8); --tape-rot: 2deg;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/lingawa.jpg" alt="Screenshot of the Lingawa website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Lingawa</h3><span class="pin-meta"><span><i class="pin-dot"></i>WordPress</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress); --rot: -0.1deg; --dx: 1px; --dy: -8px;" href="https://www.hallmarkcarehomes.co.uk/" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(240, 160, 190, 0.75); --tape-rot: 3deg;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/hallmark-care-homes.jpg" alt="Screenshot of the Hallmark Care Homes website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Hallmark Care Homes</h3><span class="pin-meta"><span><i class="pin-dot"></i>WordPress</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="wordpress" style="--cat-color: var(--c-wordpress); --rot: -0.3deg; --dx: 2px; --dy: 3px;" href="https://learn.luxenbeautypa.com/luxe-n-beauty-training-program-landing-page-v4/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #4d8ee0;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/luxe-n-beauty-training-program-landing-page.jpg" alt="Screenshot of the Luxe N Beauty — Training Program Landing Page website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Luxe N Beauty — Training Program Landing Page</h3><span class="pin-meta"><span><i class="pin-dot"></i>WordPress</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify); --rot: -3.4deg; --dx: 3px; --dy: -6px;" href="https://www.louisemshoes.com/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #f2b33d;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/louise-m-shoes.jpg" alt="Screenshot of the Louise M Shoes website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Louise M Shoes</h3><span class="pin-meta"><span><i class="pin-dot"></i>Shopify</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify); --rot: -3.3deg; --dx: 6px; --dy: -7px;" href="https://www.mysexystyles.com/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #8a6fe0;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/my-sexy-styles.jpg" alt="Screenshot of the My Sexy Styles website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>My Sexy Styles</h3><span class="pin-meta"><span><i class="pin-dot"></i>Shopify</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify); --rot: 1.5deg; --dx: 1px; --dy: 1px;" href="https://averraglow.com/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #e0634d;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/averra-glow.jpg" alt="Screenshot of the Averra Glow website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Averra Glow</h3><span class="pin-meta"><span><i class="pin-dot"></i>Shopify</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify); --rot: 2.3deg; --dx: -3px; --dy: 6px;" href="https://ngayawellness.com.au/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #2e9c77;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/ngaya-wellness.jpg" alt="Screenshot of the Ngaya Wellness website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Ngaya Wellness</h3><span class="pin-meta"><span><i class="pin-dot"></i>Shopify</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify); --rot: 2.8deg; --dx: -6px; --dy: -5px;" href="https://kumikookoon.com/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #4d8ee0;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/kumi-kookoon.jpg" alt="Screenshot of the Kumi Kookoon website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Kumi Kookoon</h3><span class="pin-meta"><span><i class="pin-dot"></i>Shopify</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify); --rot: 0.4deg; --dx: 2px; --dy: 6px;" href="https://reneeblake.com.au/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #f2b33d;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/renee-blake.jpg" alt="Screenshot of the Renee Blake website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Renee Blake</h3><span class="pin-meta"><span><i class="pin-dot"></i>Shopify</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify); --rot: 1.1deg; --dx: -5px; --dy: -8px;" href="https://chasehallstudio.com/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #8a6fe0;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/chase-hall-studio.jpg" alt="Screenshot of the Chase Hall Studio website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Chase Hall Studio</h3><span class="pin-meta"><span><i class="pin-dot"></i>Shopify</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="shopify" style="--cat-color: var(--c-shopify); --rot: 1.3deg; --dx: -6px; --dy: -9px;" href="https://normanandblake.com/" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(160, 190, 240, 0.8); --tape-rot: 2deg;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/norman-and-blake.jpg" alt="Screenshot of the Norman and Blake website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Norman and Blake</h3><span class="pin-meta"><span><i class="pin-dot"></i>Shopify</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="webflow" style="--cat-color: var(--c-webflow); --rot: 3.1deg; --dx: 1px; --dy: 4px;" href="https://www.shepelshowroom.com/" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(246, 200, 121, 0.8); --tape-rot: -3deg;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><span class="photo-placeholder" aria-hidden="true">🔷 Shepel Showroom</span></div>
+            <div class="caption"><h3>Shepel Showroom</h3><span class="pin-meta"><span><i class="pin-dot"></i>Webflow</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="webflow" style="--cat-color: var(--c-webflow); --rot: 0.6deg; --dx: 4px; --dy: 2px;" href="https://www.greaterseattlegutters.com/" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #4d8ee0;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/greater-seattle-gutters.jpg" alt="Screenshot of the Greater Seattle Gutters website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Greater Seattle Gutters</h3><span class="pin-meta"><span><i class="pin-dot"></i>Webflow</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="webflow" style="--cat-color: var(--c-webflow); --rot: -1.7deg; --dx: -4px; --dy: -9px;" href="https://www.acesfour.com/" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(240, 160, 190, 0.75); --tape-rot: 1deg;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/aces-four.jpg" alt="Screenshot of the Aces Four website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Aces Four</h3><span class="pin-meta"><span><i class="pin-dot"></i>Webflow</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="custom" style="--cat-color: var(--c-custom); --rot: -3.1deg; --dx: 5px; --dy: -9px;" href="https://www.communedesign.com/" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(160, 190, 240, 0.8); --tape-rot: 3deg;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/commune-design.jpg" alt="Screenshot of the Commune Design website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Commune Design</h3><span class="pin-meta"><span><i class="pin-dot"></i>Custom · PHP/HTML/CSS/JS</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="ghl" style="--cat-color: var(--c-ghl); --rot: 1.2deg; --dx: -6px; --dy: -8px;" href="https://app.gohighlevel.com/v2/preview/xiHORVOnSbKNpMUbK1qN?notrack=true" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #e0634d;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/landing-page-funnel-preview-1.jpg" alt="Screenshot of the Landing Page Funnel — Preview 1 website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Landing Page Funnel — Preview 1</h3><span class="pin-meta"><span><i class="pin-dot"></i>Go High Level</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="ghl" style="--cat-color: var(--c-ghl); --rot: -2.4deg; --dx: -7px; --dy: -4px;" href="https://app.funnelstreams.com/v2/preview/EOUZ71hmdFGDI7eqh6VS" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #2e9c77;" aria-hidden="true"></span>
+          <div class="polaroid">
+            <div class="photo"><img src="assets/portfolio/sales-funnel-funnelstreams.jpg" alt="Screenshot of the Sales Funnel — FunnelStreams website" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="caption"><h3>Sales Funnel — FunnelStreams</h3><span class="pin-meta"><span><i class="pin-dot"></i>Go High Level</span><span class="pin-visit">Visit ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: -2.8deg; --dx: 3px; --dy: 6px;" href="https://www.figma.com/proto/YSeVtXMGGciLR0lOPU2AP7/Sales-Page-1?node-id=0-1&amp;t=t1hqAZ0Gep3ymrUR-1" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(240, 160, 190, 0.75); --tape-rot: -5deg;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire wire-v2" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Sales Page Design 1</h3><span class="pin-meta"><span><i class="pin-dot"></i>Sales Page</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: 0.4deg; --dx: 1px; --dy: -5px;" href="https://www.figma.com/proto/pfPm64LiGXBlnHUk6tKGMN/Lead-Page?node-id=0-1&amp;t=6szJF0faspi8WjDX-1" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #f2b33d;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire wire-v3" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Lead Page Design</h3><span class="pin-meta"><span><i class="pin-dot"></i>Lead Page</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: 2.2deg; --dx: -7px; --dy: 4px;" href="https://www.figma.com/proto/lQtYwYsYWJ68P1DbIjWL2W/Landing-Page?node-id=0-1&amp;t=wbimPfppjpVCgVS8-1" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(246, 200, 121, 0.8); --tape-rot: 2deg;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Landing Page Design</h3><span class="pin-meta"><span><i class="pin-dot"></i>Landing Page</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: -1.9deg; --dx: -7px; --dy: -4px;" href="https://www.figma.com/proto/2BBUHxkRb33QeBYcF3keea/Untitled?node-id=1-7&amp;t=SwtAyFMf7Hhw0QxQ-1" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(141, 206, 178, 0.8); --tape-rot: 1deg;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire wire-v2" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Home Page Design 1</h3><span class="pin-meta"><span><i class="pin-dot"></i>Home Page</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: 2.4deg; --dx: -6px; --dy: -6px;" href="https://www.figma.com/proto/rm8frSbwAPyoT4Qk298bRP/Landing-page?node-id=0-1&amp;t=PniQJ4YNsVRnnIQn-1" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #2e9c77;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire wire-v3" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Home Page Design 2</h3><span class="pin-meta"><span><i class="pin-dot"></i>Home Page</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: -3.2deg; --dx: -3px; --dy: -1px;" href="https://www.figma.com/proto/vkuUPa0u9i4PfDLjRteG7d/Home-Page-1?node-id=0-1&amp;t=n7ECsYWBPj1di5V5-1" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #4d8ee0;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Home Page Design 3</h3><span class="pin-meta"><span><i class="pin-dot"></i>Home Page</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: -3.4deg; --dx: 5px; --dy: -3px;" href="https://www.figma.com/proto/6bkoBB1y6DsXF8hVBwvhUx/We-Buy-Any-Doubts?node-id=0-1&amp;t=0gwRIIvoiEODaaB7-1" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(246, 200, 121, 0.8); --tape-rot: -5deg;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire wire-v2" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>We Buy Any Debts — Home Design</h3><span class="pin-meta"><span><i class="pin-dot"></i>Home Page</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: 1.7deg; --dx: -4px; --dy: 5px;" href="https://www.figma.com/proto/8k7kZy1msTA9nvjqbRKxZr/Home-Page-3?node-id=0-1&amp;t=3pDsdaeDQaQt4PZs-1" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(141, 206, 178, 0.8); --tape-rot: -2deg;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire wire-v3" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Home Page Design 4</h3><span class="pin-meta"><span><i class="pin-dot"></i>Home Page</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: 0.7deg; --dx: 3px; --dy: -9px;" href="https://www.figma.com/proto/O1WSC67ebmrB275J7LSNgb/VA?node-id=0-1&amp;t=UR0RhBtAMlcmH0pf-1" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(240, 160, 190, 0.75); --tape-rot: 3deg;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Virtual Assistant — Home Design</h3><span class="pin-meta"><span><i class="pin-dot"></i>Home Page</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: -3.4deg; --dx: -3px; --dy: 7px;" href="https://www.figma.com/proto/ubHh5eSfOuIct1o1zjUMpB/Untitled?node-id=0-1&amp;t=lCxMEXeOzoZVPzu4-1" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(160, 190, 240, 0.8); --tape-rot: -3deg;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire wire-v2" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Full Website Design 1</h3><span class="pin-meta"><span><i class="pin-dot"></i>Whole Website</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: -3.3deg; --dx: -4px; --dy: 1px;" href="https://www.figma.com/design/cqKxuYfKSNwRBHBsAsiDe5/Pedestal?node-id=0-1&amp;m=dev&amp;t=ZbsZKA6TM1kvfPjR-1" target="_blank" rel="noopener">
+          <span class="pushpin" style="--pin: #4d8ee0;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire wire-v3" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Pedestal — Full Website Design</h3><span class="pin-meta"><span><i class="pin-dot"></i>Whole Website</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+        <a class="port-card" data-cat="figma" style="--cat-color: var(--c-figma); --rot: -3.2deg; --dx: -1px; --dy: -5px;" href="https://www.figma.com/proto/guMyLWSNMdQZvU3G1s21O1/Website?node-id=0-1&amp;t=Qmemkg6IWmQ35dDe-1" target="_blank" rel="noopener">
+          <span class="tape" style="--tape: rgba(141, 206, 178, 0.8); --tape-rot: -2deg;" aria-hidden="true"></span>
+          <div class="sketch">
+            <div class="wire" aria-hidden="true"><div class="wire-nav"><i></i><i></i><i></i><i></i></div><div class="wire-hero"></div><div class="wire-cols"><i></i><i></i><i></i></div></div>
+            <span class="stamp" aria-hidden="true">Figma</span>
+            <div class="caption"><h3>Full Website Design 2</h3><span class="pin-meta"><span><i class="pin-dot"></i>Whole Website</span><span class="pin-visit">View ↗</span></span></div>
+          </div>
+        </a>
+      </div>
     </div>
   </div>
 </section>
